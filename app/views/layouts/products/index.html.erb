@@ -1,0 +1,13 @@
+<h1>Your Cart:</h1>
+<ul>
+  <% @cart&.each do |product| %>
+    <li><%= product %></li>
+  <% end %>
+</ul>
+
+<h1>Add items to cart</h1>
+<%= form_with local: true do |f| %>
+  <%= f.label :product, 'Enter item name: ' %>
+  <%= f.text_field :product %><br>
+  <%= f.submit 'add to cart' %>
+<% end %>
